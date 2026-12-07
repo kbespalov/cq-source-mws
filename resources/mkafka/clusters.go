@@ -32,6 +32,7 @@ func Clusters() *schema.Table {
 			Topics(),
 			Users(),
 			Connectors(),
+			ClusterRoleBindings(),
 		},
 	}
 }

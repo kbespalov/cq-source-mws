@@ -5,6 +5,7 @@ import (
 	"github.com/cloudquery/plugin-sdk/v4/transformers"
 
 	"cq-source-mws/resources/auditlogs"
+	"cq-source-mws/resources/cdn"
 	"cq-source-mws/resources/certmanager"
 	"cq-source-mws/resources/compute"
 	"cq-source-mws/resources/gpt"
@@ -14,7 +15,9 @@ import (
 	"cq-source-mws/resources/metastore"
 	"cq-source-mws/resources/mk8s"
 	"cq-source-mws/resources/mkafka"
+	"cq-source-mws/resources/mmysql"
 	"cq-source-mws/resources/mpostgres"
+	"cq-source-mws/resources/mvalkey"
 	"cq-source-mws/resources/nlb"
 	"cq-source-mws/resources/queue"
 	"cq-source-mws/resources/resmanager"
@@ -37,7 +40,12 @@ func tables() schema.Tables {
 		vpc.NatGateways(),
 		vpc.ExternalAddresses(),
 		nlb.LoadBalancers(),
+		cdn.Resources(),
+		cdn.CacheTasks(),
+		cdn.EgressIPs(),
 		mpostgres.Clusters(),
+		mmysql.Clusters(),
+		mvalkey.Clusters(),
 		mclickhouse.Clusters(),
 		mclickhouse.VmTypes(),
 		mkafka.Clusters(),
@@ -47,6 +55,7 @@ func tables() schema.Tables {
 		mk8s.ReleaseChannels(),
 		iam.ServiceAccounts(),
 		iam.GlobalRoles(),
+		iam.Organizations(),
 		kms.CryptoKeys(),
 		secretmanager.Secrets(),
 		certmanager.Certificates(),

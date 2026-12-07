@@ -38,3 +38,23 @@ func TestGlobalMultiplexKeepsTheRootClient(t *testing.T) {
 		t.Fatalf("global multiplex should return the same client, got %#v", clients)
 	}
 }
+
+func TestOrganizationMultiplexScopesEachClient(t *testing.T) {
+	c := &Client{
+		hierarchy: &ResourceHierarchy{projects: []Project{
+			{ID: "rm/projects/a", Name: "a", Organization: "org/organizations/o1"},
+			{ID: "rm/projects/b", Name: "b", Organization: "org/organizations/o1"},
+			{ID: "rm/projects/c", Name: "c", Organization: "org/organizations/o2"},
+		}},
+	}
+
+	clients := OrganizationMultiplex()(c)
+	if len(clients) != 2 {
+		t.Fatalf("got %d clients, want 2", len(clients))
+	}
+
+	first := clients[0].(*Client)
+	if first.OrganizationID != "org/organizations/o1" || first.OrganizationName != "o1" {
+		t.Errorf("first client: id=%q name=%q", first.OrganizationID, first.OrganizationName)
+	}
+}

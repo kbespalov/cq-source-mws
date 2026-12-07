@@ -43,6 +43,7 @@ func Networks() *schema.Table {
 			EgressNats(),
 			OneToOneNats(),
 			ServiceEndpoints(),
+			PrivateDnsZones(),
 		},
 	}
 }
