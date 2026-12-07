@@ -24,6 +24,9 @@ func IcebergCatalogs() *schema.Table {
 		Multiplex:   client.ProjectMultiplex(),
 		Transform:   client.TransformResource(&metastoremodel.IcebergCatalogOptionalResponse{}),
 		Columns:     client.ProjectHierarchyColumns(),
+		Relations: []*schema.Table{
+			IcebergCatalogRoleBindings(),
+		},
 	}
 }
 

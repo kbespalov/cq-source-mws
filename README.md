@@ -100,12 +100,24 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [VPC](https://mws.ru/docs/cloud-platform/vpc/general/whatis-vpc.html) | NAT gateway | `mws_vpc_nat_gateways` | ✅ |
 | [VPC](https://mws.ru/docs/cloud-platform/vpc/general/whatis-vpc.html) | External address | `mws_vpc_external_addresses` | ✅ |
 | [VPC](https://mws.ru/docs/cloud-platform/vpc/general/whatis-vpc.html) | Service endpoint | `mws_vpc_service_endpoints` | ✅ |
+| [VPC](https://mws.ru/docs/cloud-platform/vpc/general/vpc-private-dns-overview.html) | Private DNS zone | `mws_vpc_private_dns_zones` | ✅ |
+| [VPC](https://mws.ru/docs/cloud-platform/vpc/general/vpc-private-dns-overview.html) | Private DNS record | `mws_vpc_private_dns_records` | ✅ |
 | [Network Load Balancer](https://mws.ru/docs/cloud-platform/nlb/general/whatis-nlb.html) | Load balancer | `mws_nlb_load_balancers` | ✅ |
+| [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | CDN resource | `mws_cdn_resources` | ✅ |
+| [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | Cache task | `mws_cdn_cache_tasks` | ✅ |
+| [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | Egress IP | `mws_cdn_egress_ips` | ✅ |
 | [Managed PostgreSQL](https://mws.ru/docs/cloud-platform/mpostgres/general/whatis-mpostgres.html) | Cluster | `mws_mpostgres_clusters` | ✅ |
 | [Managed PostgreSQL](https://mws.ru/docs/cloud-platform/mpostgres/general/whatis-mpostgres.html) | Cluster user | `mws_mpostgres_cluster_users` | ✅ |
 | [Managed PostgreSQL](https://mws.ru/docs/cloud-platform/mpostgres/general/whatis-mpostgres.html) | Cluster database | `mws_mpostgres_cluster_databases` | ✅ |
 | [Managed PostgreSQL](https://mws.ru/docs/cloud-platform/mpostgres/general/whatis-mpostgres.html) | Backup | `mws_mpostgres_backups` | ✅ |
 | [Managed PostgreSQL](https://mws.ru/docs/cloud-platform/mpostgres/general/whatis-mpostgres.html) | Cluster role binding | `mws_mpostgres_cluster_role_bindings` | ✅ |
+| Managed MySQL | Cluster | `mws_mmysql_clusters` | ✅ |
+| Managed MySQL | Cluster user | `mws_mmysql_cluster_users` | ✅ |
+| Managed MySQL | Cluster database | `mws_mmysql_cluster_databases` | ✅ |
+| Managed MySQL | Backup | `mws_mmysql_backups` | ✅ |
+| Managed MySQL | Cluster role binding | `mws_mmysql_cluster_role_bindings` | ✅ |
+| Managed Valkey | Cluster | `mws_mvalkey_clusters` | ✅ |
+| Managed Valkey | User | `mws_mvalkey_users` | ✅ |
 | [Managed ClickHouse](https://mws.ru/docs/cloud-platform/mclickhouse/general/whatis-mclickhouse.html) | Cluster | `mws_mclickhouse_clusters` | ✅ |
 | [Managed ClickHouse](https://mws.ru/docs/cloud-platform/mclickhouse/general/whatis-mclickhouse.html) | Cluster user | `mws_mclickhouse_cluster_users` | ✅ |
 | [Managed ClickHouse](https://mws.ru/docs/cloud-platform/mclickhouse/general/whatis-mclickhouse.html) | Backup | `mws_mclickhouse_backups` | ✅ |
@@ -114,6 +126,7 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [Managed Kafka](https://mws.ru/docs/cloud-platform/mkafka/general/whatis-mkafka.html) | Topic | `mws_mkafka_topics` | ✅ |
 | [Managed Kafka](https://mws.ru/docs/cloud-platform/mkafka/general/whatis-mkafka.html) | User | `mws_mkafka_users` | ✅ |
 | [Managed Kafka](https://mws.ru/docs/cloud-platform/mkafka/general/whatis-mkafka.html) | Connector | `mws_mkafka_connectors` | ✅ |
+| [Managed Kafka](https://mws.ru/docs/cloud-platform/mkafka/general/whatis-mkafka.html) | Cluster role binding | `mws_mkafka_cluster_role_bindings` | ✅ |
 | [Managed Kafka](https://mws.ru/docs/cloud-platform/mkafka/general/whatis-mkafka.html) | Version | `mws_mkafka_versions` | ✅ |
 | [Managed Kafka](https://mws.ru/docs/cloud-platform/mkafka/general/whatis-mkafka.html) | VM type | `mws_mkafka_vm_types` | ✅ |
 | [Managed Kubernetes](https://mws.ru/docs/cloud-platform/mk8s/general/whatis-mk8s.html) | Cluster | `mws_mk8s_clusters` | ✅ |
@@ -125,6 +138,7 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Authorized key | `mws_iam_authorized_keys` | ✅ |
 | [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | HMAC key | `mws_iam_hmac_keys` | ✅ |
 | [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Role | `mws_iam_global_roles` | ✅ |
+| [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Organization | `mws_iam_organizations` | ✅ |
 | [KMS](https://mws.ru/docs/cloud-platform/kms/general/whatis-kms.html) | Crypto key | `mws_kms_crypto_keys` | ✅ |
 | [KMS](https://mws.ru/docs/cloud-platform/kms/general/whatis-kms.html) | Crypto key version | `mws_kms_crypto_key_versions` | ✅ |
 | [KMS](https://mws.ru/docs/cloud-platform/kms/general/whatis-kms.html) | Role binding | `mws_kms_crypto_key_role_bindings` | ✅ |
@@ -142,20 +156,19 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [Queues](https://mws.ru/docs/cloud-platform/queue/general/whatis-queue.html) | Consumer group | `mws_queue_consumer_groups` | ✅ |
 | [Queues](https://mws.ru/docs/cloud-platform/queue/general/whatis-queue.html) | Topic role binding | `mws_queue_topic_role_bindings` | ✅ |
 | Metastore | Iceberg catalog | `mws_metastore_iceberg_catalogs` | ✅ |
+| Metastore | Iceberg catalog role binding | `mws_metastore_iceberg_catalog_role_bindings` | ✅ |
 | Metastore | Iceberg role binding | `mws_metastore_iceberg_role_bindings` | ✅ |
 
 ### Not yet supported
 
-**Project services without a Go SDK client.** They have a REST API and share the same resource envelope as the tables above, so they can reuse `TransformResource` once a lister exists.
+**Project services without a listable Go SDK client.** They have a REST API and share the same resource envelope as the tables above, so they can reuse `TransformResource` once a lister exists. (Artifact Registry exposes registry/repository role bindings in the SDK, but not registry/repository listing yet; Metastore namespace/table/view role bindings likewise lack parent listing.)
 
 | Service | Status |
 |---|:---:|
 | [Object Storage](https://mws.ru/docs/cloud-platform/storage/general/whatis-object-storage.html) | ❌ |
-| [Private DNS](https://mws.ru/docs/cloud-platform/vpc/general/vpc-private-dns-overview.html) | ❌ |
 | [Artifact Registry](https://mws.ru/docs/cloud-platform/registry/general/whatis-registry.html) | ❌ |
-| [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | ❌ |
 
-**Organization and identity.** There is no public list API in the Go SDK for the organization itself. The plugin reconstructs organization and folder IDs from the project list; empty folders, members, and federations are not synced. Role bindings exist on projects, KMS keys, secrets, certificates, PostgreSQL clusters, queue topics, and Iceberg catalogs — not on the organization, folder, or federation.
+**Organization and identity.** There is no public list API in the Go SDK for the organization itself. The plugin reconstructs organization and folder IDs from the project list; empty folders, members, and federations are not synced. Role bindings exist on projects, KMS keys, secrets, certificates, PostgreSQL clusters, MySQL clusters, Kafka clusters, queue topics, and Iceberg catalogs — not on the organization, folder, or federation.
 
 | Service | Resource | Status |
 |---|---|:---:|

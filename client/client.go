@@ -21,7 +21,10 @@ type Client struct {
 	hierarchy *ResourceHierarchy
 
 	OrganizationID string
-	FolderID       string
+	// OrganizationName is the trailing segment that organization-scoped APIs
+	// take as their {organization} path parameter.
+	OrganizationName string
+	FolderID         string
 	// ProjectID is the full path, "rm/projects/my-project", and is what tables
 	// store so rows join back to mws_resmanager_projects.
 	ProjectID string
@@ -60,6 +63,7 @@ func (c *Client) WithOrganization(id string) *Client {
 	nc := *c
 	nc.Logger = c.Logger.With().Str("organization", id).Logger()
 	nc.OrganizationID = id
+	nc.OrganizationName = lastSegment(id)
 	return &nc
 }
 
