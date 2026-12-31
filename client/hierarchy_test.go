@@ -63,3 +63,42 @@ func TestUniqueBySkipsEmptyAndDuplicates(t *testing.T) {
 		t.Errorf("OrganizationRows() kept the wrong first row: %+v", got)
 	}
 }
+
+func TestFolderInventoryFilters(t *testing.T) {
+	const (
+		org   = "org/organizations/one"
+		main  = org + "/folders/main"
+		empty = org + "/folders/empty"
+	)
+	projects := []Project{
+		{ID: "rm/projects/a", Organization: org, Folder: main},
+		{ID: "rm/projects/b", Organization: org, Folder: org + "/folders/other"},
+		{ID: "rm/projects/c", Organization: "org/organizations/two", Folder: "org/organizations/two/folders/main"},
+	}
+	for _, tc := range []struct {
+		name                string
+		folders, projects   []string
+		wantMain, wantEmpty bool
+	}{
+		{"all folders", nil, nil, true, true},
+		{"empty folder by name", []string{"empty"}, nil, false, true},
+		{"empty folder by path", []string{empty}, nil, false, true},
+		{"project only", nil, []string{"a"}, true, false},
+		{"intersection", []string{main, empty}, []string{"a"}, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := filterHierarchy(projects, []string{"one"}, tc.folders, tc.projects)
+			clients := FolderOrganizationMultiplex()(&Client{hierarchy: h})
+			if len(clients) != 1 || clients[0].(*Client).OrganizationID != org {
+				t.Fatalf("unexpected folder scopes: %v", clients)
+			}
+			if h.IncludesFolder(main) != tc.wantMain || h.IncludesFolder(empty) != tc.wantEmpty || h.IncludesFolder("") {
+				t.Errorf("unexpected folder selection: main=%t empty=%t", h.IncludesFolder(main), h.IncludesFolder(empty))
+			}
+		})
+	}
+	h := filterHierarchy(projects, nil, []string{empty}, []string{"a"})
+	if len(h.folderOrganizations) != 0 || h.IncludesFolder(empty) {
+		t.Error("incompatible project and folder filters should select nothing")
+	}
+}

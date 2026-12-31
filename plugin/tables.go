@@ -4,6 +4,7 @@ import (
 	"github.com/cloudquery/plugin-sdk/v4/schema"
 	"github.com/cloudquery/plugin-sdk/v4/transformers"
 
+	"cq-source-mws/resources/alb"
 	"cq-source-mws/resources/auditlogs"
 	"cq-source-mws/resources/cdn"
 	"cq-source-mws/resources/certmanager"
@@ -27,6 +28,8 @@ import (
 
 func tables() schema.Tables {
 	tables := schema.Tables{
+		resmanager.Folders(),
+		resmanager.OrganizationRoleBindings(),
 		resmanager.Projects(),
 		resmanager.ProjectRoleBindings(),
 		compute.VirtualMachines(),
@@ -40,6 +43,11 @@ func tables() schema.Tables {
 		vpc.NatGateways(),
 		vpc.ExternalAddresses(),
 		nlb.LoadBalancers(),
+		alb.LoadBalancers(),
+		alb.BackendGroups(),
+		alb.HTTPRoutes(),
+		alb.GRPCRoutes(),
+		alb.TLSRoutes(),
 		cdn.Resources(),
 		cdn.CacheTasks(),
 		cdn.EgressIPs(),
@@ -56,6 +64,8 @@ func tables() schema.Tables {
 		iam.ServiceAccounts(),
 		iam.GlobalRoles(),
 		iam.Organizations(),
+		iam.UserFederations(),
+		iam.WorkloadFederations(),
 		kms.CryptoKeys(),
 		secretmanager.Secrets(),
 		certmanager.Certificates(),

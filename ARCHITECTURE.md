@@ -35,11 +35,14 @@ value is kept. Plain strings that happen to look like paths (for example
 
 ## Hierarchy
 
-MWS has no public list API for organizations or folders. Every project reports
-both of its ancestors, so one `ListProjectsV3` call reconstructs the tree.
-`organization_ids`, `folder_ids` and `project_ids` in the spec filter that
-tree. Multiplexers then clone the client once per organization, folder or
-project.
+`ListProjectsV3` discovers organizations and the parent folder of each
+accessible project. The spec filters select projects and their ancestors.
+The folder inventory calls `ListFolders` once per discovered organization
+and filters the results before resolving folder role bindings. With a
+`project_ids` filter, it includes only the selected projects' folders.
+Otherwise, `folder_ids` can also select empty folders. User federations
+belong to organizations and workload federations belong to projects.
+Both list their providers as child tables.
 
 A project that never enabled a service answers 403 or 404. `Client.Skip`
 treats those as empty rather than fatal, otherwise a full sync would never
@@ -75,15 +78,16 @@ primary key.
 
 ## What this plugin does not cover
 
-Services that have a REST API but no Go SDK client yet: object storage,
-private DNS, container registry, CDN. They share the same envelope and can
-reuse `TransformResource` once a lister exists.
+Object Storage lacks a listable SDK client. Artifact Registry exposes role
+bindings without a way to enumerate their parent registries and repositories.
+The same limitation applies to Metastore namespace, table and view bindings.
 
-Organization and identity live above the project list: organizations,
-folders, federations, users, and access bindings on the organization /
-folder / project. Those IDs are inferred from projects; there is no
-public list API in the SDK. Billing accounts and monitoring metrics are
-the same kind of gap — a platform surface without a listable client.
+The SDK cannot list organizations or their members directly. IAM settings
+and organization role bindings depend on discovery through accessible
+projects. Billing accounts and monitoring metrics also lack inventory lists.
+
+ALB requests accept a page size, but the v0.34.0 response types omit the
+next-page token. Each ALB resolver requests one page of 1,000 items.
 
 Endpoints that only `Get` a single object, or that perform an action
 (switchover, decrypt, issue a token), are not tables.
