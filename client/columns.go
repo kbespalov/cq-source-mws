@@ -90,9 +90,8 @@ func ParentColumnValue(parent *schema.Resource, column string) (string, error) {
 	return lastSegment(value.String()), nil
 }
 
-// Skip is the predicate List uses to tell a project that never enabled a
-// service from one where something actually went wrong. Tables that list
-// something global pass nil instead: there, a refusal is a real error.
+// Skip handles unavailable services in project and organization listings.
+// Global listings pass nil so a refusal is reported as an error.
 func (c *Client) Skip(service string) func(error) bool {
 	return func(err error) bool { return c.SkipProject(err, service) }
 }
@@ -109,10 +108,10 @@ func (c *Client) SkipProject(err error, service string) bool {
 	if !mwserrors.IsAPIErrorPermissionDeniedStatus(err) && !mwserrors.IsAPIErrorNotFoundStatus(err) {
 		return false
 	}
+	// WithOrganization and WithProject already attach the scope to the logger.
 	c.Logger.Info().
 		Str("service", service).
-		Str("project", c.ProjectID).
 		Err(err).
-		Msg("skipping project: service is not enabled or not permitted")
+		Msg("skipping listing: service is not enabled or not permitted")
 	return true
 }

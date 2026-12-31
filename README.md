@@ -51,7 +51,7 @@ A user CLI profile that opens a browser will not work unattended. For CI and sch
 
 ## Build and test
 
-The MWS Go SDK needs Go 1.27 or newer. The toolchain is pulled in automatically.
+Building this plugin requires Go 1.27.5 or newer. The toolchain is pulled in automatically.
 
 ```sh
 make build          # ./cq-source-mws
@@ -71,14 +71,21 @@ GOPROXY=https://proxy.golang.org,direct GOSUMDB=sum.golang.org make build
 
 ## Tables
 
-Every listable resource in the [official Go SDK](https://github.com/mws-cloud-platform/go-sdk) is synced. Nested resources are child tables: a subnet hangs off its network, a Kafka topic off its cluster. Secret material (API keys, HMAC secrets, private keys, secret payloads) is never stored.
+The plugin uses the [official MWS Go SDK v0.34.0](https://github.com/mws-cloud-platform/go-sdk/tree/v0.34.0) to sync 93 tables. Nested resources are child tables: a subnet hangs off its network, a Kafka topic off its cluster. Secret material (API keys, HMAC secrets, private keys, secret payloads) is never stored.
+
+Organizations are discovered from accessible projects. Within those organizations, `mws_resmanager_folders` includes empty folders. The `folder_ids` filter accepts full IDs or names. Setting `project_ids` limits the folder inventory and its role bindings to folders containing a selected project.
+
+Each ALB table requests 1,000 items per project. The SDK exposes no next-page token for ALB, so results may be incomplete if the service returns only part of the collection.
 
 Service names in the table link to the overview in [MWS Docs](https://mws.ru/docs/). The full catalog of platform services and their launch stages is [here](https://mws.ru/docs/cloud-platform/about/general/launch-stages.html).
 
 | Service | Resource | Table | Status |
 |---|---|---|:---:|
 | [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | [Project](https://mws.ru/docs/cloud-platform/org-rm/general/project-overview.html) | `mws_resmanager_projects` | ✅ |
-| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Role binding | `mws_resmanager_project_role_bindings` | ✅ |
+| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | [Folder](https://mws.ru/docs/cloud-platform/org-rm/general/folder-overview.html) | `mws_resmanager_folders` | ✅ |
+| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Folder role binding | `mws_resmanager_folder_role_bindings` | ✅ |
+| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Organization role binding | `mws_resmanager_organization_role_bindings` | ✅ |
+| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Project role binding | `mws_resmanager_project_role_bindings` | ✅ |
 | [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Enabled service | `mws_resmanager_enabled_services` | ✅ |
 | [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Region | `mws_resmanager_regions` | ✅ |
 | [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | Zone | `mws_resmanager_zones` | ✅ |
@@ -103,6 +110,11 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [VPC](https://mws.ru/docs/cloud-platform/vpc/general/vpc-private-dns-overview.html) | Private DNS zone | `mws_vpc_private_dns_zones` | ✅ |
 | [VPC](https://mws.ru/docs/cloud-platform/vpc/general/vpc-private-dns-overview.html) | Private DNS record | `mws_vpc_private_dns_records` | ✅ |
 | [Network Load Balancer](https://mws.ru/docs/cloud-platform/nlb/general/whatis-nlb.html) | Load balancer | `mws_nlb_load_balancers` | ✅ |
+| Application Load Balancer | Load balancer | `mws_alb_load_balancers` | ✅ |
+| Application Load Balancer | Backend group | `mws_alb_backend_groups` | ✅ |
+| Application Load Balancer | HTTP route | `mws_alb_http_routes` | ✅ |
+| Application Load Balancer | gRPC route | `mws_alb_grpc_routes` | ✅ |
+| Application Load Balancer | TLS route | `mws_alb_tls_routes` | ✅ |
 | [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | CDN resource | `mws_cdn_resources` | ✅ |
 | [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | Cache task | `mws_cdn_cache_tasks` | ✅ |
 | [CDN](https://mws.ru/docs/cloud-platform/cdn/general/whatis-cdn.html) | Egress IP | `mws_cdn_egress_ips` | ✅ |
@@ -139,6 +151,10 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | HMAC key | `mws_iam_hmac_keys` | ✅ |
 | [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Role | `mws_iam_global_roles` | ✅ |
 | [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Organization | `mws_iam_organizations` | ✅ |
+| [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | User federation | `mws_iam_user_federations` | ✅ |
+| [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | User federation provider | `mws_iam_user_federation_providers` | ✅ |
+| [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Workload federation | `mws_iam_workload_federations` | ✅ |
+| [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Workload federation provider | `mws_iam_workload_federation_providers` | ✅ |
 | [KMS](https://mws.ru/docs/cloud-platform/kms/general/whatis-kms.html) | Crypto key | `mws_kms_crypto_keys` | ✅ |
 | [KMS](https://mws.ru/docs/cloud-platform/kms/general/whatis-kms.html) | Crypto key version | `mws_kms_crypto_key_versions` | ✅ |
 | [KMS](https://mws.ru/docs/cloud-platform/kms/general/whatis-kms.html) | Role binding | `mws_kms_crypto_key_role_bindings` | ✅ |
@@ -168,15 +184,12 @@ Service names in the table link to the overview in [MWS Docs](https://mws.ru/doc
 | [Object Storage](https://mws.ru/docs/cloud-platform/storage/general/whatis-object-storage.html) | ❌ |
 | [Artifact Registry](https://mws.ru/docs/cloud-platform/registry/general/whatis-registry.html) | ❌ |
 
-**Organization and identity.** There is no public list API in the Go SDK for the organization itself. The plugin reconstructs organization and folder IDs from the project list; empty folders, members, and federations are not synced. Role bindings exist on projects, KMS keys, secrets, certificates, PostgreSQL clusters, MySQL clusters, Kafka clusters, queue topics, and Iceberg catalogs — not on the organization, folder, or federation.
+**Organization and identity.** The SDK has no public organization or member listing. The plugin can fetch IAM settings, user federations and role bindings for organizations discovered through projects. Organizations with no accessible projects remain outside the inventory.
 
 | Service | Resource | Status |
 |---|---|:---:|
 | [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | [Organization](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-organization.html) | ❌ |
-| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | [Folder](https://mws.ru/docs/cloud-platform/org-rm/general/folder-overview.html) | ❌ |
-| [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | [Federation](https://mws.ru/docs/cloud-platform/org-rm/general/federation-overview.html) | ❌ |
 | [Resource Manager](https://mws.ru/docs/cloud-platform/org-rm/general/whatis-rm.html) | [User](https://mws.ru/docs/cloud-platform/org-rm/general/user-in-org-operations.html) | ❌ |
-| [IAM](https://mws.ru/docs/cloud-platform/iam/general/whatis-iam.html) | Access binding (organization / folder / project) | ❌ |
 
 **Billing and other platform surfaces.** These are not listable inventory in the Go SDK.
 

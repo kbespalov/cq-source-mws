@@ -24,6 +24,20 @@ func OrganizationMultiplex() schema.Multiplexer {
 	}
 }
 
+// FolderOrganizationMultiplex lists folders once per eligible organization,
+// including those where no project matched the folder filter.
+func FolderOrganizationMultiplex() schema.Multiplexer {
+	return func(meta schema.ClientMeta) []schema.ClientMeta {
+		c := meta.(*Client)
+		orgs := c.hierarchy.folderOrganizations
+		clients := make([]schema.ClientMeta, len(orgs))
+		for i, org := range orgs {
+			clients[i] = c.WithOrganization(org)
+		}
+		return clients
+	}
+}
+
 func FolderMultiplex() schema.Multiplexer {
 	return func(meta schema.ClientMeta) []schema.ClientMeta {
 		c := meta.(*Client)

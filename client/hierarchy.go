@@ -24,12 +24,13 @@ type Project struct {
 	Organization string // organizations/my-org
 }
 
-// ResourceHierarchy is the organization/folder/project tree, discovered once at
-// startup. MWS has no public list API for organizations or folders, but every
-// project reports both of its ancestors, so listing projects is enough to
-// reconstruct the whole tree.
+// ResourceHierarchy discovers organizations from projects at startup. The
+// folder inventory also needs organizations whose selected folders are empty.
 type ResourceHierarchy struct {
-	projects []Project
+	projects            []Project
+	folderOrganizations []string
+	folderIDs           []string
+	projectFolders      map[string]struct{}
 }
 
 func NewResourceHierarchy(ctx context.Context, logger zerolog.Logger, sdk *mws.SDK, orgIDs, folderIDs, projectIDs []string) (*ResourceHierarchy, error) {
@@ -44,7 +45,7 @@ func NewResourceHierarchy(ctx context.Context, logger zerolog.Logger, sdk *mws.S
 		projects.ListProjectsV3,
 	)
 
-	h := &ResourceHierarchy{}
+	var discovered []Project
 	for item, err := range pager.All(ctx) {
 		if err != nil {
 			return nil, fmt.Errorf("list projects: %w", err)
@@ -60,12 +61,10 @@ func NewResourceHierarchy(ctx context.Context, logger zerolog.Logger, sdk *mws.S
 		if org := item.GetStatus().GetOrganization(); org != nil {
 			p.Organization = RefPath(org)
 		}
-		if !keep(p, orgIDs, folderIDs, projectIDs) {
-			continue
-		}
-		h.projects = append(h.projects, p)
+		discovered = append(discovered, p)
 	}
 
+	h := filterHierarchy(discovered, orgIDs, folderIDs, projectIDs)
 	logger.Info().
 		Int("organizations", len(h.Organizations())).
 		Int("folders", len(h.Folders())).
@@ -73,6 +72,45 @@ func NewResourceHierarchy(ctx context.Context, logger zerolog.Logger, sdk *mws.S
 		Msg("fetched resource hierarchy")
 
 	return h, nil
+}
+
+func filterHierarchy(discovered []Project, orgIDs, folderIDs, projectIDs []string) *ResourceHierarchy {
+	h := &ResourceHierarchy{folderIDs: folderIDs}
+	for _, p := range discovered {
+		if keep(p, orgIDs, folderIDs, projectIDs) {
+			h.projects = append(h.projects, p)
+		}
+	}
+	if len(projectIDs) > 0 {
+		// Only list folders that contain a selected project.
+		h.folderOrganizations = h.Organizations()
+		h.projectFolders = make(map[string]struct{})
+		for _, p := range h.projects {
+			h.projectFolders[p.Folder] = struct{}{}
+		}
+	} else {
+		// Apply folder_ids to ListFolders results so an explicitly selected
+		// empty folder can be found through a project in a sibling folder.
+		h.folderOrganizations = unique(discovered, func(p Project) string {
+			if matches(p.Organization, orgIDs) {
+				return p.Organization
+			}
+			return ""
+		})
+	}
+	return h
+}
+
+// IncludesFolder checks the full metadata.id returned by ListFolders.
+func (h *ResourceHierarchy) IncludesFolder(id string) bool {
+	if id == "" {
+		return false
+	}
+	if h.projectFolders != nil {
+		_, ok := h.projectFolders[id]
+		return ok
+	}
+	return matches(id, h.folderIDs)
 }
 
 // keep reports whether a project survives the spec filters. A filter matches
